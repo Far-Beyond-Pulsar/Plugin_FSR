@@ -61,11 +61,11 @@ Packaging copies `amd_fidelityfx_loader_vk.dll` and
 
 ## AMD's licence
 
-Nothing of AMD's is in this repository. The library comes under
+None of AMD's files are in this repository. The library comes under
 [the SDK's licence](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/v2.4.0/Kits/FidelityFX/docs/license.md),
 whose list of files under the MIT licence includes the signed libraries: they
 may be shipped in a game, with the licence's text, which packaging adds. The
-declarations in `ffx/src/ffi.rs` follow AMD's MIT headers.
+declarations in `ffx/src/ffi.rs` follow AMD's MIT headers and carry their notice.
 
 ## Testing
 
