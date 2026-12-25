@@ -1,0 +1,8 @@
+/target
+Cargo.lock
+
+# AMD's SDK is downloaded, not part of this repository (README, "AMD's licence").
+/signedbin/
+*.dll
+*.lib
+*.so

@@ -1,0 +1,27 @@
+# The `amd.fsr` plugin's descriptor. A project enables or disables it in its
+# Pulsar.toml (`[plugins]`).
+id = "amd.fsr"
+name = "AMD FSR"
+description = "AMD FSR Upscaling as an upscaler, on any card with Vulkan on Windows: FSR 4 on recent Radeon cards, FSR 3.1 on the others"
+enabled_by_default = true
+
+# The plugin's root crate (the package in this directory).
+root = "fsr_plugin"
+
+[[credits]]
+name = "AMD FSR"
+text = "Uses AMD FSR, part of the AMD FidelityFX SDK. AMD, Radeon and FidelityFX are trademarks of Advanced Micro Devices, Inc. Pulsar is not affiliated with or endorsed by AMD."
+
+# AMD's own files, downloaded from AMD once the user accepts its licence. None
+# is part of this repository or of the engine (README, "AMD's licence").
+[[external]]
+id = "sdk"
+name = "FidelityFX SDK"
+vendor = "Advanced Micro Devices, Inc."
+version = "2.4.0"
+url = "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/v2.4.0/Kits/FidelityFX"
+license = { path = "docs/license.md", size = 65770, sha256 = "32357259b965d6a8001e9e508ba60eda6034027c5923a7d226ffbaff813c2bfb" }
+files = [
+    { path = "signedbin/amd_fidelityfx_loader_vk.dll", size = 39184, sha256 = "38a56a01fb3565c0757d9f5c1e4e69de4b65e5f2e5769b323b200dc1f142bab9", os = "windows", ship = true },
+    { path = "signedbin/amd_fidelityfx_upscaler_vk.dll", size = 36135696, sha256 = "4a7e895af6e0b615d40a84d59eb8c2b1054ad91cdd0c739567940270d51bdab7", os = "windows", ship = true },
+]

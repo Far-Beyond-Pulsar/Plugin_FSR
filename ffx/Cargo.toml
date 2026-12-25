@@ -1,0 +1,12 @@
+[package]
+name = "fsr_ffx"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "AMD FSR on the FidelityFX SDK's signed library for a wgpu device on Vulkan, loaded when it is asked for"
+
+[dependencies]
+ash = "0.38"
+libloading = { workspace = true }
+log = { workspace = true }
+wgpu = { workspace = true }

@@ -1,0 +1,50 @@
+[package]
+name = "fsr_plugin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "AMD FSR (`amd.fsr`): the plugin's root crate, FSR on AMD's signed library and what the plugin registers"
+
+[features]
+default = ["gpu"]
+# FSR itself. A dedicated server builds the plugin without it: it draws nothing.
+gpu = [
+    "dep:engine_backend",
+    "dep:fsr_ffx",
+    "dep:helio",
+    "dep:helio-feature-api",
+    "dep:helio-frame-api",
+    "dep:helio-pass-external-upscaler",
+    "dep:helio-settings",
+    "dep:log",
+    "dep:pulsar_install_layout",
+    "dep:pulsar_settings",
+    "dep:wgpu",
+]
+# The plugin as a library of its own, which the editor loads.
+dll = ["gpu", "dep:plugin_editor_api", "plugin_editor_api/editor", "plugin_editor_api/shared-dylibs"]
+
+[dependencies]
+engine_backend = { workspace = true, features = ["render"], optional = true }
+helio = { workspace = true, optional = true }
+helio-feature-api = { workspace = true, optional = true }
+helio-frame-api = { workspace = true, optional = true }
+helio-pass-external-upscaler = { workspace = true, optional = true }
+helio-settings = { workspace = true, optional = true }
+log = { workspace = true, optional = true }
+plugin_editor_api = { workspace = true, optional = true }
+pulsar_install_layout = { workspace = true, optional = true }
+pulsar_plugins = { workspace = true }
+pulsar_settings = { workspace = true, optional = true }
+wgpu = { workspace = true, optional = true }
+
+# Vulkan is what it runs on. AMD's library itself is for Windows on x86_64.
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+fsr_ffx = { path = "ffx", optional = true }
+
+[dev-dependencies]
+helio-pass-external-upscaler = { workspace = true, features = ["conformance"] }
+pollster = "=0.4.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
