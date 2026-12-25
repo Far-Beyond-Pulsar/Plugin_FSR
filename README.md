@@ -86,6 +86,13 @@ With AMD's library there, on Windows, the tests also draw with FSR and measure i
 against the truth (Helio's `helio_pass_external_upscaler::conformance`), and skip
 that elsewhere. `UPSCALER_REQUIRED=1` makes them fail instead of skipping.
 
+To compare it with the engine's own upscaler, and with DLSS, on a project's
+level, from the Pulsar-Native checkout:
+
+```bash
+tools/upscaler_bench.sh assets/examples/voxel_building <output folder> <this repository> <Plugin_DLSS>
+```
+
 ## Licence
 
 MPL-2.0, as the rest of Pulsar (`LICENSE`). It covers this repository's files,
