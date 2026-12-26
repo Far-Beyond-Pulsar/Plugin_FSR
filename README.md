@@ -59,6 +59,11 @@ Packaging copies `amd_fidelityfx_loader_vk.dll` and
 `amd_fidelityfx_upscaler_vk.dll` beside the executable, with AMD's licence as
 `Licenses/amd.fsr-sdk.txt`.
 
+## AMD's logo
+
+The AMD FSR logo (`credits/amd-fsr.png`) is the property of Advanced Micro
+Devices, Inc. It is not covered by this repository's licence.
+
 ## AMD's licence
 
 None of AMD's files are in this repository. The library comes under

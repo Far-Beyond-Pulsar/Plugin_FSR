@@ -13,10 +13,15 @@ mod upscaler;
 
 /// Everything the plugin registers.
 pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
+    // Shown in the About window, on the loading screen and in a game's
+    // credits while the plugin is enabled.
+    p.add(pulsar_plugins::CreditLogo {
+        origin: p.origin(),
+        path: "credits/amd-fsr.png",
+        bytes: include_bytes!("../credits/amd-fsr.png"),
+    });
     #[cfg(all(feature = "gpu", any(windows, target_os = "linux")))]
     upscaler::register(p);
-    #[cfg(not(all(feature = "gpu", any(windows, target_os = "linux"))))]
-    let _ = p;
 }
 
 // The plugin as a library of its own, loaded by the editor.
