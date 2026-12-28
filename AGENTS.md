@@ -37,7 +37,7 @@ rather than copying rules here.
 | File | What |
 |---|---|
 | `README.md` | What it needs, how to build, test and ship it, AMD's licence |
-| Pulsar-Native `.agents/PLUGIN_SYSTEM.md`, "A project's own plugins" | How a project's plugin is found, allowed, built and loaded |
+| [Pulsar docs, plugin system](https://github.com/Far-Beyond-Pulsar/docs/blob/main/public/docs/engine-dev/foundations/plugin-system.md), "A project's own plugins" and "A vendor's files" | How a project's plugin is found, allowed, built and loaded |
 | [Helio `docs/architecture/rendering.md`](https://github.com/Far-Beyond-Pulsar/Helio/blob/main/docs/architecture/rendering.md) | The frame, and where an upscaler sits in it |
 
 ## Key commands

@@ -10,9 +10,11 @@ not ship it, and Pulsar builds and runs the same without it. Where FSR cannot
 run (DirectX 12, Linux, a missing library), the frame keeps Helio's own
 upscaler.
 
-**State:** not run on a graphics card yet. The calls into the library were checked
-on Linux against a stand-in built from AMD's own headers. FSR 4 needs a Radeon
-card, and has not been tried on one.
+**State:** FSR runs on an RTX 4090 (Windows, driver 617.42). In a drawn scene from
+640x360 to 1280x720 it comes out with about 60 % of the error of a stretched
+picture while that is still, and only a little better than it on thin lines
+that move. Not tried yet: FSR drawing inside the editor or a game, and FSR 4,
+which needs a Radeon card.
 
 ## What it owns
 
